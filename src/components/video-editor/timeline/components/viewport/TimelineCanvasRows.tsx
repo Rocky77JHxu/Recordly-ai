@@ -48,6 +48,7 @@ export const TimelineCanvasRows = memo(function TimelineCanvasRows({
 	selectedAudioId,
 	selectedCaptionId,
 	onApplyAutoZooms,
+	isApplyingAutoZooms = false,
 	onDismissAutoZooms,
 	onSelectZoom,
 	onSelectClip,
@@ -467,6 +468,8 @@ export const TimelineCanvasRows = memo(function TimelineCanvasRows({
 								variant="default"
 								size="sm"
 								className="pointer-events-auto h-7 gap-1.5 ps-3 pe-8 text-xs"
+								disabled={isApplyingAutoZooms}
+								aria-busy={isApplyingAutoZooms}
 								onMouseEnter={() => onZoomRowMouseLeave()}
 								onMouseMove={(event) => event.stopPropagation()}
 								onMouseDown={(event) => event.stopPropagation()}
@@ -475,8 +478,15 @@ export const TimelineCanvasRows = memo(function TimelineCanvasRows({
 									onApplyAutoZooms();
 								}}
 							>
-								<MagicWand className="h-3.5 w-3.5" />
-								{t("zoom.applyAutoZooms", "Apply AI-assisted zooms")}
+								<MagicWand
+									className={cn(
+										"h-3.5 w-3.5",
+										isApplyingAutoZooms && "animate-pulse",
+									)}
+								/>
+								{isApplyingAutoZooms
+									? t("zoom.aiAnalyzing", "Analyzing interactions…")
+									: t("zoom.applyAutoZooms", "Apply AI-assisted zooms")}
 							</Button>
 							<Button
 								variant="ghost"

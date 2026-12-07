@@ -351,6 +351,7 @@ const TimelineEditor = forwardRef<TimelineEditorHandle, TimelineEditorProps>(
 			canPlaceZoomAtMs,
 			addZoomAtMs,
 			handleAiSuggestZooms,
+			isAiSuggestingZooms,
 			canPlaceCaptionAtMs,
 			addCaptionAtMs,
 			resolveCaptionSpanAtMs,
@@ -634,6 +635,7 @@ const TimelineEditor = forwardRef<TimelineEditorHandle, TimelineEditorProps>(
 									? handleAiSuggestZooms
 									: undefined
 							}
+							isApplyingAutoZooms={isAiSuggestingZooms}
 							onAddZoomAtMs={addZoomAtMs}
 							canPlaceZoomAtMs={canPlaceZoomAtMs}
 							onAddCaptionAtMs={addCaptionAtMs}

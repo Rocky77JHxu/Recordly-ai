@@ -13,6 +13,7 @@ export interface TimelineCanvasProps {
 	onSeek?: (time: number) => void;
 	canPlaceZoomAtMs?: (startMs: number) => boolean;
 	onApplyAutoZooms?: () => void;
+	isApplyingAutoZooms?: boolean;
 	onSelectZoom?: (id: string | null) => void;
 	onSelectClip?: (id: string | null, extend?: boolean) => void;
 	onSelectAnnotation?: (id: string | null) => void;
@@ -60,6 +61,7 @@ export interface TimelineCanvasRowsProps {
 	selectedAudioId?: string | null;
 	selectedCaptionId?: string | null;
 	onApplyAutoZooms?: () => void;
+	isApplyingAutoZooms?: boolean;
 	onDismissAutoZooms: () => void;
 	onSelectZoom?: (id: string | null) => void;
 	onSelectClip?: (id: string | null, extend?: boolean) => void;

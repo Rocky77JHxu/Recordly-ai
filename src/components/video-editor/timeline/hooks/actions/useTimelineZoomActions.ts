@@ -1,7 +1,7 @@
 import { applyZoomJudgeDecisions, buildZoomJudgeCandidates } from "@/ai/zoomJudge";
 import type { ZoomJudgeCandidate, ZoomJudgeDecision } from "@/ai/zoomJudge";
 import type { Span } from "dnd-timeline";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { ClipRegion, CursorTelemetryPoint, ZoomFocus, ZoomRegion } from "../../../types";
 import { DEFAULT_ZOOM_BLOCK_DURATION_MS } from "../../core/constants";
 import type { ZoomPresentationOptions } from "../../core/zoomPresentation";
@@ -40,6 +40,7 @@ export function useTimelineZoomActions({
 }: UseTimelineZoomActionsParams) {
 	const { videoDuration, totalMs, currentTimeMs } = timeline;
 	const { zoom: zoomRegions, clip: clipRegions } = regions;
+	const [isAiSuggestingZooms, setIsAiSuggestingZooms] = useState(false);
 	const defaultRegionDurationMs = useMemo(() => Math.min(1000, totalMs), [totalMs]);
 	const defaultZoomDurationMs = Math.min(DEFAULT_ZOOM_BLOCK_DURATION_MS, totalMs);
 
@@ -181,6 +182,10 @@ export function useTimelineZoomActions({
 	]);
 
 	const handleAiSuggestZooms = useCallback(async () => {
+		if (isAiSuggestingZooms) {
+			return;
+		}
+
 		if (!videoDuration || videoDuration === 0 || totalMs === 0) {
 			return;
 		}
@@ -238,6 +243,7 @@ export function useTimelineZoomActions({
 			(typeof window !== "undefined" ? window.electronAPI?.judgeZoomCandidates : undefined);
 		let suggestions = result.suggestions;
 		if (judge) {
+			setIsAiSuggestingZooms(true);
 			try {
 				const response = await judge(candidates);
 				if (response.success && response.decisions) {
@@ -261,6 +267,8 @@ export function useTimelineZoomActions({
 					"AI zoom judge unavailable",
 					"Using deterministic interaction suggestions instead.",
 				);
+			} finally {
+				setIsAiSuggestingZooms(false);
 			}
 		}
 
@@ -281,6 +289,7 @@ export function useTimelineZoomActions({
 		zoomPresentationOptions,
 		zoomRegions,
 		aiJudgeZoomCandidates,
+		isAiSuggestingZooms,
 	]);
 
 	return {
@@ -290,5 +299,6 @@ export function useTimelineZoomActions({
 		handleAddZoom,
 		handleSuggestZooms,
 		handleAiSuggestZooms,
+		isAiSuggestingZooms,
 	};
 }

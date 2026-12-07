@@ -1,10 +1,15 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_ZOOM_BLOCK_DURATION_MS } from "../../core/constants";
 import { useTimelineZoomActions } from "./useTimelineZoomActions";
+
+const mocks = vi.hoisted(() => ({
+	setAiSuggesting: vi.fn(),
+}));
 
 vi.mock("react", () => ({
 	useCallback: (callback: unknown) => callback,
 	useMemo: (factory: () => unknown) => factory(),
+	useState: (initial: boolean) => [initial, mocks.setAiSuggesting],
 }));
 vi.mock("../utils/timelineNotifications", () => ({
 	timelineNotifications: { error: vi.fn(), info: vi.fn(), success: vi.fn() },
@@ -33,6 +38,10 @@ function setup(overrides: Partial<Params> = {}) {
 }
 
 describe("timeline zoom availability", () => {
+	beforeEach(() => {
+		mocks.setAiSuggesting.mockReset();
+	});
+
 	it.each([
 		0,
 		Number.NaN,
@@ -99,5 +108,23 @@ describe("timeline zoom availability", () => {
 
 		expect(aiJudgeZoomCandidates).toHaveBeenCalledOnce();
 		expect(params.onZoomSuggested).toHaveBeenCalledOnce();
+	});
+
+	it("marks the AI judge request as busy until the model response settles", async () => {
+		let resolveJudge!: (value: { success: false; error: string }) => void;
+		const aiJudgeZoomCandidates = vi.fn().mockReturnValue(
+			new Promise<{ success: false; error: string }>((resolve) => {
+				resolveJudge = resolve;
+			}),
+		);
+		const { actions } = setup({ aiJudgeZoomCandidates });
+
+		const request = actions.handleAiSuggestZooms();
+		expect(mocks.setAiSuggesting).toHaveBeenCalledWith(true);
+
+		resolveJudge({ success: false, error: "AI request timed out" });
+		await request;
+
+		expect(mocks.setAiSuggesting).toHaveBeenLastCalledWith(false);
 	});
 });

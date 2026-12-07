@@ -25,6 +25,7 @@ export default function TimelineCanvas({
 	currentTimeMs,
 	onSeek,
 	onApplyAutoZooms,
+	isApplyingAutoZooms,
 	onAddZoomAtMs,
 	canPlaceZoomAtMs,
 	onAddCaptionAtMs,
@@ -336,6 +337,7 @@ export default function TimelineCanvas({
 			>
 				<TimelineCanvasRows
 					onApplyAutoZooms={showAutoZoomPrompt ? onApplyAutoZooms : undefined}
+					isApplyingAutoZooms={isApplyingAutoZooms}
 					onDismissAutoZooms={handleDismissAutoZooms}
 					videoPath={videoPath}
 					items={items}

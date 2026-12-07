@@ -238,6 +238,7 @@ export function useTimelineEditorRuntime({
 		handleAddZoom,
 		handleSuggestZooms,
 		handleAiSuggestZooms,
+		isAiSuggestingZooms,
 	} = useTimelineZoomActions({
 		timeline: { videoDuration, totalMs, currentTimeMs },
 		regions: { zoom: zoomRegions, clip: clipRegions },
@@ -402,6 +403,7 @@ export function useTimelineEditorRuntime({
 		handleAddZoom,
 		handleSuggestZooms,
 		handleAiSuggestZooms,
+		isAiSuggestingZooms,
 		handleSplitClip,
 		handleAddAudio,
 		handleAddAnnotation,
