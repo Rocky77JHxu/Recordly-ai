@@ -210,7 +210,7 @@ PKGBUILD、桌面入口、发布同步，以及可选的**本地源码打包**�
 
 ### 前置依赖
 
-**macOS：** 安装 Xcode Command Line Tools（`xcode-select --install`）。
+**macOS：** 安装 Xcode Command Line Tools（`xcode-select --install`）和 Homebrew `pkg-config`（`brew install pkg-config`）。本地 FFmpeg 构建会使用 `pkg-config` 查找暂存的 x264/libvpx 依赖。
 
 **Linux（Ubuntu / Debian）：**
 

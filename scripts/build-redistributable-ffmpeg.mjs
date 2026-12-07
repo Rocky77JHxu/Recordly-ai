@@ -58,6 +58,39 @@ async function run(command, args, { cwd, env = process.env, log, timeout = 1_200
 	}
 }
 
+export function buildMacFfmpegConfigureArgs({ arch, sdk, prefix }) {
+	const targetArch = arch === "x64" ? "x86_64" : "arm64";
+	const cflags = `-arch ${targetArch} -isysroot ${sdk} -mmacosx-version-min=11.0`;
+	return [
+		`--prefix=${prefix}`,
+		`--arch=${targetArch}`,
+		"--target-os=darwin",
+		"--cc=clang",
+		"--cxx=clang++",
+		`--sysroot=${sdk}`,
+		`--extra-cflags=${cflags} -I${prefix}/include`,
+		`--extra-ldflags=${cflags} -L${prefix}/lib`,
+		"--pkg-config-flags=--static",
+		"--disable-autodetect",
+		"--disable-nonfree",
+		"--enable-gpl",
+		"--enable-version3",
+		"--enable-static",
+		"--disable-shared",
+		"--enable-libx264",
+		"--enable-libvpx",
+		"--enable-videotoolbox",
+		"--enable-audiotoolbox",
+		"--enable-avfoundation",
+		"--enable-securetransport",
+		"--enable-zlib",
+		"--enable-pthreads",
+		"--disable-ffplay",
+		"--disable-doc",
+		"--disable-debug",
+	];
+}
+
 export async function sourceArchive(source, cache) {
 	const target = path.join(cache, `${source.sha256}-${source.name}`);
 	try {
@@ -127,6 +160,13 @@ export async function buildMacFfmpeg({ root, arch, destination }) {
 		PKG_CONFIG_PATH: path.join(prefix, "lib", "pkgconfig"),
 		PKG_CONFIG_LIBDIR: path.join(prefix, "lib", "pkgconfig"),
 	};
+	try {
+		await run("pkg-config", ["--version"], { env });
+	} catch {
+		throw new Error(
+			"macOS FFmpeg source build requires pkg-config. Install it with `brew install pkg-config` and retry.",
+		);
+	}
 	const jobs = String(Math.max(1, Math.min(8, os.availableParallelism())));
 	const commands = [];
 	const execute = async (command, args, cwd, label) => {
@@ -188,34 +228,7 @@ export async function buildMacFfmpeg({ root, arch, destination }) {
 	await execute("./configure", vpxArgs, libvpx, "configure-libvpx");
 	await execute("make", ["-j", jobs], libvpx, "make-libvpx");
 	await execute("make", ["install"], libvpx, "install-libvpx");
-	const configureArgs = [
-		`--prefix=${prefix}`,
-		`--arch=${targetArch}`,
-		"--target-os=darwin",
-		"--cc=clang",
-		"--cxx=clang++",
-		`--sysroot=${sdk}`,
-		`--extra-cflags=${cflags}`,
-		`--extra-ldflags=${cflags}`,
-		"--pkg-config-flags=--static",
-		"--disable-autodetect",
-		"--disable-nonfree",
-		"--enable-gpl",
-		"--enable-version3",
-		"--enable-static",
-		"--disable-shared",
-		"--enable-libx264",
-		"--enable-libvpx",
-		"--enable-videotoolbox",
-		"--enable-audiotoolbox",
-		"--enable-avfoundation",
-		"--enable-securetransport",
-		"--enable-zlib",
-		"--enable-pthreads",
-		"--disable-ffplay",
-		"--disable-doc",
-		"--disable-debug",
-	];
+	const configureArgs = buildMacFfmpegConfigureArgs({ arch, sdk, prefix });
 	if (arch !== process.arch) configureArgs.push("--enable-cross-compile");
 	if (arch === "x64") {
 		try {

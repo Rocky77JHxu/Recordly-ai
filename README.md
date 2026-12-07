@@ -242,7 +242,7 @@ PKGBUILD, desktop entry, release sync, and optional **local-from-source** packag
 
 ### Prerequisites
 
-**macOS:** Install Xcode Command Line Tools (`xcode-select --install`) for development. To package the app, select a full Xcode 26 or later installation with `xcode-select` so Electron Builder can compile the icon with `actool`. Xcode 26 requires macOS 15.6 or later.
+**macOS:** Install Xcode Command Line Tools (`xcode-select --install`) and Homebrew `pkg-config` (`brew install pkg-config`). The local FFmpeg build uses `pkg-config` to discover its staged x264/libvpx dependencies. To package the app, select a full Xcode 26 or later installation with `xcode-select` so Electron Builder can compile the icon with `actool`. Xcode 26 requires macOS 15.6 or later.
 
 **Linux (Ubuntu/Debian):**
 
