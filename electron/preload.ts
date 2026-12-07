@@ -749,6 +749,8 @@ contextBridge.exposeInMainWorld("electronAPI", {
 	judgeZoomCandidates: (candidates: ZoomJudgeCandidate[]) => {
 		return ipcRenderer.invoke("ai:judge-zoom-candidates", candidates);
 	},
+	getAiZoomJudgeStatus: () => ipcRenderer.invoke("ai:zoom-judge-status"),
+	testAiZoomJudge: () => invokeWithDiagnostics("ai:test-zoom-judge"),
 	getSystemCursorAssets: () => {
 		return ipcRenderer.invoke("get-system-cursor-assets");
 	},

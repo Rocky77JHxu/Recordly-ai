@@ -733,6 +733,19 @@ interface Window {
 			decisions?: import("../src/ai/zoomJudge").ZoomJudgeDecision[];
 			error?: string;
 		}>;
+		getAiZoomJudgeStatus: () => Promise<{
+			success: boolean;
+			configured: boolean;
+			model?: string;
+			providerHost?: string;
+			error?: string;
+		}>;
+		testAiZoomJudge: () => Promise<{
+			success: boolean;
+			model?: string;
+			decisionCount?: number;
+			error?: string;
+		}>;
 		getSystemCursorAssets: () => Promise<{
 			success: boolean;
 			cursors: Record<string, SystemCursorAsset>;

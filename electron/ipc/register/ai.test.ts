@@ -104,4 +104,56 @@ describe("AI zoom IPC", () => {
 			error: "AI is not configured",
 		});
 	});
+
+	it("returns redacted provider status without exposing the API key", async () => {
+		registerAiHandlers({
+			config: { baseUrl: "https://openrouter.ai/api/v1", apiKey: "secret", model: "model" },
+			judge: vi.fn(),
+		});
+
+		expect(await invoke("ai:zoom-judge-status", { sender: {} })).toEqual({
+			success: true,
+			configured: true,
+			model: "model",
+			providerHost: "openrouter.ai",
+		});
+	});
+
+	it("runs a synthetic provider check without accepting renderer input", async () => {
+		const judge = vi.fn().mockResolvedValue({
+			ok: true,
+			decisions: [
+				{
+					candidateId: "ai-configuration-check",
+					shouldZoom: false,
+					confidence: 0.9,
+					rank: 1,
+					reasonCode: "routine-movement",
+				},
+			],
+		});
+		registerAiHandlers({
+			config: { baseUrl: "https://example.test/api/v1", apiKey: "secret", model: "model" },
+			judge,
+		});
+
+		expect(await invoke("ai:test-zoom-judge", { sender: {} })).toEqual({
+			success: true,
+			model: "model",
+			decisionCount: 1,
+		});
+		expect(judge).toHaveBeenCalledWith([
+			expect.objectContaining({ id: "ai-configuration-check" }),
+		]);
+	});
+
+	it("reports an unavailable provider without leaking configuration", async () => {
+		registerAiHandlers({ config: null, judge: undefined });
+
+		expect(await invoke("ai:zoom-judge-status", { sender: {} })).toEqual({
+			success: true,
+			configured: false,
+			error: "AI is not configured",
+		});
+	});
 });
