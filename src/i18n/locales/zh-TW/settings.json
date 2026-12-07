@@ -552,6 +552,17 @@
 		"light": "淺色",
 		"dark": "深色"
 	},
+	"aiZoom": {
+		"title": "AI 輔助縮放",
+		"description": "使用已設定的語言模型，保留最值得強調的互動縮放片段。",
+		"check": "檢查 AI 連線",
+		"checking": "正在檢查 AI 連線…",
+		"checkingButton": "檢查中…",
+		"ready": "已透過 {{provider}} 連線到 {{model}}。",
+		"failed": "AI 連線失敗：{{error}}",
+		"idle": "尚未檢查。",
+		"privacy": "只會傳送有限的游標互動遙測供判斷；影片、音訊和逐格攝影機控制仍保留在本機。"
+	},
 	"permissions": {
 		"checkFailed": "無法檢查部分權限。請再試一次。",
 		"openFailed": "無法開啟系統設定。請再試一次。",

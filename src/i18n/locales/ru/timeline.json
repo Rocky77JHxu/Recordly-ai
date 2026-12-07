@@ -1,6 +1,7 @@
 {
 	"zoom": {
 		"applyAutoZooms": "Применить автозум",
+		"aiAnalyzing": "Анализ взаимодействий…",
 		"cannotPlace": "Нельзя добавить зум здесь",
 		"existsOrNoSpace": "Зум уже есть или недостаточно места для его добавления.",
 		"suggestHandlerUnavailable": "Подсказки недоступны",

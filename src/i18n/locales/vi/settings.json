@@ -552,6 +552,17 @@
 		"light": "Sáng",
 		"dark": "Tối"
 	},
+	"aiZoom": {
+		"title": "Thu phóng có AI hỗ trợ",
+		"description": "Giữ lại các thao tác thu phóng quan trọng nhất bằng mô hình ngôn ngữ đã cấu hình.",
+		"check": "Kiểm tra kết nối AI",
+		"checking": "Đang kiểm tra kết nối AI…",
+		"checkingButton": "Đang kiểm tra…",
+		"ready": "Đã kết nối với {{model}} qua {{provider}}.",
+		"failed": "Kết nối AI thất bại: {{error}}",
+		"idle": "Chưa kiểm tra.",
+		"privacy": "Chỉ gửi dữ liệu telemetry tương tác con trỏ có giới hạn để đánh giá; video, âm thanh và điều khiển camera theo từng khung hình vẫn được giữ cục bộ."
+	},
 	"permissions": {
 		"checkFailed": "Không kiểm tra được một số quyền. Hãy thử lại.",
 		"openFailed": "Không mở được Cài đặt hệ thống. Hãy thử lại.",

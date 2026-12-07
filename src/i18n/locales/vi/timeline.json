@@ -1,6 +1,7 @@
 {
 	"zoom": {
 		"applyAutoZooms": "Áp dụng các điểm thu phóng tự động",
+		"aiAnalyzing": "Đang phân tích tương tác…",
 		"cannotPlace": "Không thể đặt vùng thu phóng tại đây",
 		"existsOrNoSpace": "Đã có vùng thu phóng tại vị trí này hoặc không đủ chỗ.",
 		"suggestHandlerUnavailable": "Không có chức năng đề xuất thu phóng",

@@ -3,6 +3,7 @@
 		"selectedOne": "ズームを1件選択中",
 		"selectedCount": "ズームを{{count}}件選択中",
 		"applyAutoZooms": "自動ズームを適用",
+		"aiAnalyzing": "インタラクションを分析中…",
 		"cannotPlace": "ここにズームを配置できません",
 		"existsOrNoSpace": "この位置には既にズームがあるか、十分な空きがありません。",
 		"suggestHandlerUnavailable": "ズーム候補の生成機能を利用できません",

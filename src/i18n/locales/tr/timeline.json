@@ -3,6 +3,7 @@
 		"selectedOne": "1 yakınlaştırma seçildi",
 		"selectedCount": "{{count}} yakınlaştırma seçildi",
 		"applyAutoZooms": "Otomatik yakınlaştırmaları uygula",
+		"aiAnalyzing": "Etkileşimler analiz ediliyor…",
 		"cannotPlace": "Yakınlaştırma buraya yerleştirilemiyor",
 		"existsOrNoSpace": "Bu konumda zaten bir yakınlaştırma var veya yeterli alan yok.",
 		"suggestHandlerUnavailable": "Yakınlaştırma önerisi işleyicisi kullanılamıyor",

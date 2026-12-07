@@ -3,6 +3,7 @@
 		"selectedOne": "已選取 1 個縮放片段",
 		"selectedCount": "已選取 {{count}} 個縮放片段",
 		"applyAutoZooms": "套用自動縮放",
+		"aiAnalyzing": "正在分析互動…",
 		"cannotPlace": "無法在此處新增縮放",
 		"existsOrNoSpace": "此位置已存在縮放，或可用空間不足。",
 		"suggestHandlerUnavailable": "無法使用縮放建議功能",

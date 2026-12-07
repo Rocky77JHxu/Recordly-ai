@@ -552,6 +552,17 @@
 		"light": "浅色",
 		"dark": "深色"
 	},
+	"aiZoom": {
+		"title": "AI 辅助缩放",
+		"description": "使用已配置的语言模型，保留最值得强调的交互缩放片段。",
+		"check": "检查 AI 连接",
+		"checking": "正在检查 AI 连接…",
+		"checkingButton": "检查中…",
+		"ready": "已通过 {{provider}} 连接到 {{model}}。",
+		"failed": "AI 连接失败：{{error}}",
+		"idle": "尚未检查。",
+		"privacy": "只会发送有界的光标交互遥测用于判断；视频、音频和逐帧摄像机控制仍保留在本地。"
+	},
 	"permissions": {
 		"checkFailed": "无法检查部分权限。请重试。",
 		"openFailed": "无法打开系统设置。请重试。",

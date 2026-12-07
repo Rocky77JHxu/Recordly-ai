@@ -552,6 +552,17 @@
 		"light": "Açık",
 		"dark": "Koyu"
 	},
+	"aiZoom": {
+		"title": "Yapay zekâ destekli yakınlaştırma",
+		"description": "Yapılandırılmış bir dil modeliyle en anlamlı etkileşim tabanlı yakınlaştırmaları koruyun.",
+		"check": "Yapay zekâ bağlantısını kontrol et",
+		"checking": "Yapay zekâ bağlantısı kontrol ediliyor…",
+		"checkingButton": "Kontrol ediliyor…",
+		"ready": "{{provider}} üzerinden {{model}} modeline bağlandı.",
+		"failed": "Yapay zekâ bağlantısı başarısız: {{error}}",
+		"idle": "Henüz kontrol edilmedi.",
+		"privacy": "Değerlendirme için yalnızca sınırlı imleç etkileşimi telemetrisi gönderilir; video, ses ve kare bazlı kamera kontrolü yerel kalır."
+	},
 	"permissions": {
 		"checkFailed": "Bazı izinler kontrol edilemedi. Tekrar deneyin.",
 		"openFailed": "Sistem Ayarları açılamadı. Tekrar deneyin.",

@@ -552,6 +552,17 @@
 		"light": "Light",
 		"dark": "Dark"
 	},
+	"aiZoom": {
+		"title": "AI-assisted zoom",
+		"description": "Keep the most meaningful interaction-based zooms with a configured language model.",
+		"check": "Check AI connection",
+		"checking": "Checking AI connection…",
+		"checkingButton": "Checking…",
+		"ready": "Connected to {{model}} via {{provider}}.",
+		"failed": "AI connection failed: {{error}}",
+		"idle": "Not checked yet.",
+		"privacy": "Only bounded cursor-interaction telemetry is sent for judging; video, audio, and per-frame camera control stay local."
+	},
 	"permissions": {
 		"checkFailed": "Some permissions could not be checked. Try again.",
 		"openFailed": "Could not open System Settings. Try again.",

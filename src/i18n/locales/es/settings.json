@@ -552,6 +552,17 @@
 		"light": "Claro",
 		"dark": "Oscuro"
 	},
+	"aiZoom": {
+		"title": "Zoom asistido por IA",
+		"description": "Conserva los zooms de interacción más relevantes con un modelo de lenguaje configurado.",
+		"check": "Comprobar conexión de IA",
+		"checking": "Comprobando la conexión de IA…",
+		"checkingButton": "Comprobando…",
+		"ready": "Conectado a {{model}} mediante {{provider}}.",
+		"failed": "Error de conexión de IA: {{error}}",
+		"idle": "Aún no se ha comprobado.",
+		"privacy": "Solo se envían datos acotados de interacción del cursor; el vídeo, el audio y el control de cámara fotograma a fotograma permanecen locales."
+	},
 	"permissions": {
 		"checkFailed": "No se pudieron comprobar algunos permisos. Inténtalo de nuevo.",
 		"openFailed": "No se pudo abrir Ajustes del Sistema. Inténtalo de nuevo.",

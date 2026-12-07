@@ -3,6 +3,7 @@
 		"selectedOne": "1 Zoom ausgewählt",
 		"selectedCount": "{{count}} Zooms ausgewählt",
 		"applyAutoZooms": "Automatische Zooms anwenden",
+		"aiAnalyzing": "Interaktionen werden analysiert…",
 		"cannotPlace": "Zoom kann hier nicht platziert werden",
 		"existsOrNoSpace": "Zoom existiert bereits an dieser Stelle oder es ist nicht genügend Platz verfügbar.",
 		"suggestHandlerUnavailable": "Zoom-Vorschlags-Handler nicht verfügbar",

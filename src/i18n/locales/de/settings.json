@@ -552,6 +552,17 @@
 		"light": "Hell",
 		"dark": "Dunkel"
 	},
+	"aiZoom": {
+		"title": "KI-gestützte Zooms",
+		"description": "Behalte mit einem konfigurierten Sprachmodell die wichtigsten interaktionsbasierten Zooms bei.",
+		"check": "KI-Verbindung prüfen",
+		"checking": "KI-Verbindung wird geprüft…",
+		"checkingButton": "Wird geprüft…",
+		"ready": "Über {{provider}} mit {{model}} verbunden.",
+		"failed": "KI-Verbindung fehlgeschlagen: {{error}}",
+		"idle": "Noch nicht geprüft.",
+		"privacy": "Zur Bewertung werden nur begrenzte Cursor-Interaktionsdaten gesendet; Video, Audio und die kameragesteuerte Einzelbildsteuerung bleiben lokal."
+	},
 	"permissions": {
 		"checkFailed": "Einige Berechtigungen konnten nicht geprüft werden. Versuche es erneut.",
 		"openFailed": "Die Systemeinstellungen konnten nicht geöffnet werden. Versuche es erneut.",

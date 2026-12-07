@@ -13,6 +13,7 @@ import type { AppLocale } from "@/i18n/config";
 import { SUPPORTED_LOCALES } from "@/i18n/config";
 
 import { DeveloperMotionSettings, developerMotionSettingsKeys } from "./DeveloperMotionSettings";
+import { AiZoomJudgeSettings } from "./AiZoomJudgeSettings";
 import { MotionPresetCards } from "./MotionPresetCards";
 import { SectionLabel } from "./SettingsSectionLabel";
 import { ShortcutsSettingsSection } from "./ShortcutsSettingsSection";
@@ -235,6 +236,7 @@ export function AppSettings(props: Props) {
 							/>
 						</SettingsRow>
 					</div>
+					<AiZoomJudgeSettings />
 				</section>
 
 				<section className="settings-motion-section flex flex-col">

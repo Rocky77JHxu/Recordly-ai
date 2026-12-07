@@ -552,6 +552,17 @@
 		"light": "Licht",
 		"dark": "Donker"
 	},
+	"aiZoom": {
+		"title": "AI-ondersteunde zoom",
+		"description": "Behoud de belangrijkste interactiegebaseerde zooms met een geconfigureerd taalmodel.",
+		"check": "AI-verbinding controleren",
+		"checking": "AI-verbinding wordt gecontroleerd…",
+		"checkingButton": "Controleren…",
+		"ready": "Verbonden met {{model}} via {{provider}}.",
+		"failed": "AI-verbinding mislukt: {{error}}",
+		"idle": "Nog niet gecontroleerd.",
+		"privacy": "Alleen beperkte cursorinteractie-telemetrie wordt verzonden voor beoordeling; video, audio en camerabediening per frame blijven lokaal."
+	},
 	"permissions": {
 		"checkFailed": "Sommige machtigingen konden niet worden gecontroleerd. Probeer het opnieuw.",
 		"openFailed": "Systeeminstellingen konden niet worden geopend. Probeer het opnieuw.",
