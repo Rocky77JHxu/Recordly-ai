@@ -62,4 +62,42 @@ describe("timeline zoom availability", () => {
 		actions.handleSuggestZooms();
 		expect(params.onZoomSuggested).toHaveBeenCalledOnce();
 	});
+
+	it("uses AI decisions to keep only semantically important deterministic suggestions", async () => {
+		const aiJudgeZoomCandidates = vi.fn().mockResolvedValue({
+			success: true,
+			decisions: [
+				{
+					candidateId: "candidate-1",
+					shouldZoom: true,
+					confidence: 0.92,
+					rank: 1,
+					reasonCode: "important-action",
+				},
+			],
+		});
+		const { actions, params } = setup({ aiJudgeZoomCandidates });
+
+		await actions.handleAiSuggestZooms();
+
+		expect(aiJudgeZoomCandidates).toHaveBeenCalledOnce();
+		expect(params.onZoomSuggested).toHaveBeenCalledOnce();
+		expect(params.onZoomSuggested).toHaveBeenCalledWith(
+			expect.objectContaining({ start: expect.any(Number), end: expect.any(Number) }),
+			expect.objectContaining({ cx: 0.5, cy: 0.5 }),
+		);
+	});
+
+	it("falls back to deterministic suggestions when the AI judge is unavailable", async () => {
+		const aiJudgeZoomCandidates = vi.fn().mockResolvedValue({
+			success: false,
+			error: "AI request timed out",
+		});
+		const { actions, params } = setup({ aiJudgeZoomCandidates });
+
+		await actions.handleAiSuggestZooms();
+
+		expect(aiJudgeZoomCandidates).toHaveBeenCalledOnce();
+		expect(params.onZoomSuggested).toHaveBeenCalledOnce();
+	});
 });

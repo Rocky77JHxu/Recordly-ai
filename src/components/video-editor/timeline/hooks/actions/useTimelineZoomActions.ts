@@ -1,3 +1,5 @@
+import { applyZoomJudgeDecisions, buildZoomJudgeCandidates } from "@/ai/zoomJudge";
+import type { ZoomJudgeCandidate, ZoomJudgeDecision } from "@/ai/zoomJudge";
 import type { Span } from "dnd-timeline";
 import { useCallback, useMemo } from "react";
 import type { ClipRegion, CursorTelemetryPoint, ZoomFocus, ZoomRegion } from "../../../types";
@@ -20,6 +22,11 @@ interface UseTimelineZoomActionsParams {
 	zoomPresentationOptions?: ZoomPresentationOptions;
 	onZoomAdded: (span: Span) => void;
 	onZoomSuggested?: (span: Span, focus: ZoomFocus) => void;
+	aiJudgeZoomCandidates?: (
+		candidates: readonly ZoomJudgeCandidate[],
+	) => Promise<
+		{ success: true; decisions: ZoomJudgeDecision[] } | { success: false; error?: string }
+	>;
 }
 
 export function useTimelineZoomActions({
@@ -29,6 +36,7 @@ export function useTimelineZoomActions({
 	zoomPresentationOptions,
 	onZoomAdded,
 	onZoomSuggested,
+	aiJudgeZoomCandidates,
 }: UseTimelineZoomActionsParams) {
 	const { videoDuration, totalMs, currentTimeMs } = timeline;
 	const { zoom: zoomRegions, clip: clipRegions } = regions;
@@ -172,11 +180,115 @@ export function useTimelineZoomActions({
 		zoomRegions,
 	]);
 
+	const handleAiSuggestZooms = useCallback(async () => {
+		if (!videoDuration || videoDuration === 0 || totalMs === 0) {
+			return;
+		}
+
+		if (!onZoomSuggested) {
+			timelineNotifications.error("Zoom suggestion handler unavailable");
+			return;
+		}
+
+		if (cursorTelemetry.length < 2) {
+			timelineNotifications.info(
+				"No cursor telemetry available",
+				"Record a screencast first to generate cursor-based suggestions.",
+			);
+			return;
+		}
+
+		const result = buildInteractionZoomSuggestions({
+			cursorTelemetry,
+			clipRegions,
+			totalMs,
+			motion: zoomPresentationOptions,
+			reservedSpans: zoomRegions
+				.map((region) => ({ start: region.startMs, end: region.endMs }))
+				.sort((a, b) => a.start - b.start),
+		});
+
+		if (result.status !== "ok" || result.suggestions.length === 0) {
+			if (result.status === "no-telemetry") {
+				timelineNotifications.info(
+					"No usable cursor telemetry",
+					"The recording does not include enough cursor movement data.",
+				);
+			} else if (result.status === "no-interactions") {
+				timelineNotifications.info(
+					"No clear interaction moments found",
+					"Try a recording with pauses or clicks around important actions.",
+				);
+			} else {
+				timelineNotifications.info(
+					"No auto-zoom slots available",
+					"Detected interaction moments overlap existing zoom regions.",
+				);
+			}
+			return;
+		}
+
+		const candidates = buildZoomJudgeCandidates({
+			suggestions: result.suggestions,
+			cursorTelemetry,
+			totalMs,
+		});
+		const judge =
+			aiJudgeZoomCandidates ??
+			(typeof window !== "undefined" ? window.electronAPI?.judgeZoomCandidates : undefined);
+		let suggestions = result.suggestions;
+		if (judge) {
+			try {
+				const response = await judge(candidates);
+				if (response.success && response.decisions) {
+					const selected = applyZoomJudgeDecisions(candidates, response.decisions);
+					suggestions = selected.map(({ startMs, endMs, focus }) => ({
+						start: startMs,
+						end: endMs,
+						focus,
+					}));
+					timelineNotifications.success(
+						`AI-assisted zooms kept ${suggestions.length} of ${result.suggestions.length} candidate${result.suggestions.length === 1 ? "" : "s"}`,
+					);
+				} else {
+					timelineNotifications.info(
+						"AI zoom judge unavailable",
+						"Using deterministic interaction suggestions instead.",
+					);
+				}
+			} catch {
+				timelineNotifications.info(
+					"AI zoom judge unavailable",
+					"Using deterministic interaction suggestions instead.",
+				);
+			}
+		}
+
+		for (const { focus, ...span } of suggestions) {
+			onZoomSuggested(span, focus);
+		}
+		if (!judge) {
+			timelineNotifications.success(
+				`Added ${suggestions.length} interaction-based zoom suggestion${suggestions.length === 1 ? "" : "s"}`,
+			);
+		}
+	}, [
+		videoDuration,
+		totalMs,
+		onZoomSuggested,
+		cursorTelemetry,
+		clipRegions,
+		zoomPresentationOptions,
+		zoomRegions,
+		aiJudgeZoomCandidates,
+	]);
+
 	return {
 		defaultRegionDurationMs,
 		canPlaceZoomAtMs,
 		addZoomAtMs,
 		handleAddZoom,
 		handleSuggestZooms,
+		handleAiSuggestZooms,
 	};
 }

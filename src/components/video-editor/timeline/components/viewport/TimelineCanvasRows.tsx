@@ -476,7 +476,7 @@ export const TimelineCanvasRows = memo(function TimelineCanvasRows({
 								}}
 							>
 								<MagicWand className="h-3.5 w-3.5" />
-								{t("zoom.applyAutoZooms", "Apply auto zooms")}
+								{t("zoom.applyAutoZooms", "Apply AI-assisted zooms")}
 							</Button>
 							<Button
 								variant="ghost"

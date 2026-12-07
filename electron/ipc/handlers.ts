@@ -11,6 +11,7 @@ import { registerCloudShareHandlers } from "./register/cloudShare";
 import { registerExportHandlers } from "./register/export";
 import { registerExportDiagnosticHandlers } from "./register/exportDiagnostics";
 import { registerGifOptimizationHandlers } from "./register/gifOptimization";
+import { registerAiHandlers } from "./register/ai";
 import { registerPermissionHandlers } from "./register/permissions";
 import { registerProjectHandlers } from "./register/project";
 import { registerRecordingHandlers } from "./register/recording";
@@ -84,6 +85,7 @@ export function registerIpcHandlers(
 	registerAssetHandlers();
 	registerExportHandlers();
 	registerGifOptimizationHandlers();
+	registerAiHandlers();
 	registerExportDiagnosticHandlers();
 	registerCaptionHandlers();
 	registerCloudShareHandlers();

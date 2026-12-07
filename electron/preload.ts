@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import type { CaptionModelDownloadProgress, CaptionModelId } from "../src/shared/captionModels";
+import type { ZoomJudgeCandidate } from "../src/ai/zoomJudge";
 import type { CloudBillingInput } from "../src/types/cloudBilling";
 import type { HudOverlayRegion } from "./hudOverlayBounds";
 import type { RecordingSessionData } from "./ipc/types";
@@ -744,6 +745,9 @@ contextBridge.exposeInMainWorld("electronAPI", {
 	},
 	setCursorTelemetry: (videoPath: string | undefined, samples: CursorTelemetryPoint[]) => {
 		return ipcRenderer.invoke("set-cursor-telemetry", videoPath, samples);
+	},
+	judgeZoomCandidates: (candidates: ZoomJudgeCandidate[]) => {
+		return ipcRenderer.invoke("ai:judge-zoom-candidates", candidates);
 	},
 	getSystemCursorAssets: () => {
 		return ipcRenderer.invoke("get-system-cursor-assets");

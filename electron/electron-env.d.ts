@@ -726,6 +726,13 @@ interface Window {
 			message?: string;
 			error?: string;
 		}>;
+		judgeZoomCandidates: (
+			candidates: import("../src/ai/zoomJudge").ZoomJudgeCandidate[],
+		) => Promise<{
+			success: boolean;
+			decisions?: import("../src/ai/zoomJudge").ZoomJudgeDecision[];
+			error?: string;
+		}>;
 		getSystemCursorAssets: () => Promise<{
 			success: boolean;
 			cursors: Record<string, SystemCursorAsset>;
