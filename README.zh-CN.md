@@ -9,19 +9,25 @@
   <img src="https://img.shields.io/badge/open%20source-AGPL3.0-2563eb?style=for-the-badge" alt="AGPL 3.0 license" />
 </p>
 
-### 无需额外剪辑，也能做出精致的屏幕录制。
-[Recordly](https://www.recordly.dev) 是一款**开源屏幕录制器**和编辑器，适合制作**操作讲解、演示、产品视频**等内容。  
+### 借助 AI 辅助缩放，更快做出精致的屏幕演示视频
+[Recordly-ai](https://github.com/Rocky77JHxu/Recordly-ai) 是一款基于 **AGPL-3.0** 的**开源屏幕录制器**和编辑器，适合制作**操作讲解、演示、产品视频**等内容。
 **欢迎提交 PR。** [赞助](https://ko-fi.com/webadderall/goal?g=0)
 
 https://github.com/user-attachments/assets/9b66c71d-ac97-49ff-a0c9-63ac26edf2e4
 
 ---
 
-## Recordly 是什么？
+## Recordly-ai fork
 
-Recordly 是一款桌面应用，用于录制并编辑屏幕内容，内置面向演示视频的动态呈现工具。你不需要再把原始素材交给动效设计师去补缩放、光标润色或样式化背景，Recordly 可以在一个地方免费完成整套流程。
+这个 fork 保留 Recordly 的 AGPL-3.0 基础，并增加了可选的 AI 辅助缩放判断器。AI 只在录制完成后审查有限的确定性交互候选；时间线、安全区摄像机、预览/导出一致性和手动编辑仍由确定性逻辑负责。
 
-Recordly 支持：
+AI 通过 Electron 主进程读取本地 `LLM_BASE_URL`、`LLM_API_KEY` 和 `LLM_MODEL_NAME` 配置，API key 不会暴露给 renderer。如果 AI 不可用，Recordly-ai 会回退到原有的确定性自动缩放建议。
+
+## Recordly-ai 是什么？
+
+Recordly-ai 是一款桌面应用，用于录制并编辑屏幕内容，内置面向演示视频的动态呈现工具。它保留 Recordly 的基础能力，并将 AI 辅助缩放判断集成到现有时间线工作流中。
+
+Recordly-ai 支持：
 
 - **macOS** 14.0+
 - **Windows** 10 Build 19041+
@@ -38,7 +44,7 @@ Recordly 支持：
 # 核心功能
 
 ## 自动缩放、光标润色与样式化画面
-Recordly 可以根据操作自动强调重点区域，平滑光标运动，添加动态效果，并将最终画面放进带有壁纸、纯色、渐变、模糊、留白和阴影的样式化边框中。
+Recordly-ai 可以根据操作自动强调重点区域，平滑光标运动，添加动态效果，并将最终画面放进带有壁纸、纯色、渐变、模糊、留白和阴影的样式化边框中。AI judge 会在录制完成后筛选确定性候选，而不是接管逐帧摄像机运动。
 
 <p>
   <img src="./docs/media/feature1.gif" width="450" alt="Recordly cursor and zoom demo video">
@@ -162,7 +168,7 @@ Recordly 可以根据操作自动强调重点区域，平滑光标运动，添�
 
 预构建发布版本请见：
 
-https://github.com/webadderallorg/Recordly/releases
+https://github.com/Rocky77JHxu/Recordly-ai/releases
 
 ## Windows ZIP 版
 
@@ -217,8 +223,8 @@ sudo apt install build-essential cmake libx11-dev libxtst-dev libxrandr-dev libx
 ### 步骤
 
 ```bash
-git clone https://github.com/webadderallorg/Recordly.git recordly
-cd recordly
+git clone https://github.com/Rocky77JHxu/Recordly-ai.git recordly-ai
+cd recordly-ai
 npm install
 npm run dev
 ```
@@ -374,7 +380,7 @@ Recordly 将平台相关的捕获层与基于渲染器的编辑、导出流程�
 
 问题反馈和功能建议：
 
-https://github.com/webadderallorg/Recordly/issues
+https://github.com/Rocky77JHxu/Recordly-ai/issues
 
 欢迎提交 Pull Request。
 

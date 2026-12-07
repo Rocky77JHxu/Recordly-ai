@@ -17,7 +17,7 @@
     "node_modules/sherpa-onnx-*/**",
     "electron/native/bin/**"
   ],
-  "productName": "Recordly",
+  "productName": "Recordly-ai",
   "protocols": [
     {
       "name": "Recordly authentication",

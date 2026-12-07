@@ -9,8 +9,8 @@ Language: EN | [简中](README.zh-CN.md)
   <img src="https://img.shields.io/badge/open%20source-AGPL3.0-2563eb?style=for-the-badge" alt="AGPL 3.0 license" />
 </p>
 
-### Create polished demo videos in minutes
-[Recordly](https://www.recordly.dev) is your **open-source screen recorder** and editor for **walkthroughs, demos, product videos**, and more. 
+### Create polished demo videos with an AI-assisted zoom workflow
+[Recordly-ai](https://github.com/Rocky77JHxu/Recordly-ai) is an **AGPL-3.0 open-source screen recorder** and editor for **walkthroughs, demos, product videos**, and more.
 **Accepting PRs.**
 
 <img width="1280" height="720" alt="MP4 to GIF export (4)" src="https://github.com/user-attachments/assets/e6d68606-5fc0-4f70-99cd-7521982dc13b" />
@@ -28,11 +28,13 @@ Language: EN | [简中](README.zh-CN.md)
 
 ---
 
-## What is Recordly?
+## Recordly-ai fork
 
-Recordly is a desktop app for recording and editing screen captures with motion-driven presentation tools built in. Instead of sending raw footage to a motion designer just to add zooms, cursor polish, or a styled background, Recordly handles that workflow in one place for free.
+This fork keeps Recordly's AGPL-3.0 foundation and adds an optional AI-assisted zoom judge. The AI reviews bounded deterministic interaction candidates after recording, while the existing timeline, safe-zone camera behavior, preview/export parity, and manual editing remain deterministic.
 
-Recordly runs on:
+AI is configured in the Electron main process through local `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL_NAME` values. The API key is never exposed to the renderer. If AI is unavailable, Recordly-ai falls back to the original deterministic zoom suggestions.
+
+Recordly-ai runs on:
 
 - **macOS** 14.0+
 - **Windows** 10 Build 19041+
@@ -49,7 +51,7 @@ Platform notes:
 # Core Features
 
 ## Auto-zooms, cursor polish, and styled frames
-Recordly can automatically emphasize activity with zoom suggestions, smooth cursor movement, add motion effects, and place the final composition inside a styled frame with wallpapers, colors, gradients, blur, padding, and shadows.
+Recordly-ai can automatically emphasize activity, smooth cursor motion, add motion effects, and place the final composition inside a styled frame with wallpapers, colors, gradients, blur, padding, and shadows. The AI judge filters deterministic candidates after recording instead of taking over frame-by-frame camera motion.
 
 <p>
   <img src="./docs/media/feature1.gif" width="450" alt="Recordly cursor and zoom demo video">
@@ -173,7 +175,7 @@ Use drag-and-drop timeline tools for zooms, trims, speed regions, annotations, e
 
 Prebuilt releases are available at:
 
-https://github.com/webadderallorg/Recordly/releases
+https://github.com/Rocky77JHxu/Recordly-ai/releases
 
 ## Windows ZIP
 
@@ -253,8 +255,8 @@ sudo apt install build-essential cmake libx11-dev libxtst-dev libxrandr-dev libx
 ### Steps
 
 ```bash
-git clone https://github.com/webadderallorg/Recordly.git
-cd Recordly
+git clone https://github.com/Rocky77JHxu/Recordly-ai.git
+cd Recordly-ai
 npm install
 npm run dev
 ```
@@ -410,7 +412,7 @@ See `CONTRIBUTING.md` for guidelines.
 
 Bug reports and feature requests:
 
-https://github.com/webadderallorg/Recordly/issues
+https://github.com/Rocky77JHxu/Recordly-ai/issues
 
 Pull requests are welcome.
 
